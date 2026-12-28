@@ -330,7 +330,7 @@ function updatePendingBadge(){
   const btn = document.getElementById('pendingBtn');
   const countEl = document.getElementById('pendingCount');
   countEl.textContent = pendingChanges.length;
-  btn.style.display = pendingChanges.length > 0 ? 'inline-block' : 'none';
+  btn.style.display = (isAdmin && pendingChanges.length > 0) ? 'inline-block' : 'none';
 }
 
 async function approveChange(change){
@@ -655,7 +655,7 @@ let currentUser = null;
 
 const ADMIN_EMAIL = 'rickmeira11@gmail.com';
 const EDITOR_ONLY_BTNS = [];
-const ADMIN_ONLY_BTNS = ['syncBtn','pendingBtn','permanentBannersBtn','exportBtn','importBtn'];
+const ADMIN_ONLY_BTNS = ['syncBtn','permanentBannersBtn','exportBtn','importBtn'];
 
 function updateAuthUI(){
   const btn = document.getElementById('authBtn');
@@ -675,6 +675,7 @@ function updateAuthUI(){
     const el = document.getElementById(id);
     if(el) el.style.display = isAdmin ? '' : 'none';
   });
+  updatePendingBadge();
 }
 
 function openLoginModal(){
