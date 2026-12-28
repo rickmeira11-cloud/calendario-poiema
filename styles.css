@@ -705,7 +705,7 @@
   .editor-pop{
     background:#fff;
     border-radius:12px;
-    width:300px;
+    width:360px;
     max-width:100%;
     max-height:calc(100vh - 96px);
     display:flex;
@@ -723,6 +723,7 @@
     padding:12px 16px;
     border-top:1px solid #EAE6DA;
     display:flex;
+    flex-wrap:wrap;
     gap:8px;
     justify-content:flex-end;
     flex-shrink:0;
