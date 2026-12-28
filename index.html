@@ -32,16 +32,17 @@
       <option value="">Ir para mês…</option>
     </select>
     <a href="/guia-mural.html" target="_blank" class="toolbar-link-btn" title="Abrir guia completo em nova aba">📖 Guia de uso</a>
-    <button id="syncBtn" type="button">🔄 Verificar mudanças da planilha</button>
+    <button id="syncBtn" type="button" class="toolbar-more">🔄 Verificar mudanças da planilha</button>
     <button id="pendingBtn" type="button" style="display:none; position:relative;">🔔 <span id="pendingCount">0</span> mudança(s) pendente(s)</button>
-    <button id="subscribeBtn" type="button">📅 Assinar no meu calendário</button>
-    <button id="activityLogBtn" type="button">📋 Histórico</button>
-    <button id="shareWeekBtn" type="button">📤 Compartilhar semana</button>
-    <button id="permanentBannersBtn" type="button">🖼️ Banners permanentes</button>
-    <button id="exportBtn" type="button">⬇️ Exportar backup (.json)</button>
-    <button id="importBtn" type="button">⬆️ Importar backup</button>
+    <button id="subscribeBtn" type="button" class="toolbar-more">📅 Assinar no meu calendário</button>
+    <button id="activityLogBtn" type="button" class="toolbar-more">📋 Histórico</button>
+    <button id="shareWeekBtn" type="button" class="toolbar-more">📤 Compartilhar semana</button>
+    <button id="permanentBannersBtn" type="button" class="toolbar-more">🖼️ Banners permanentes</button>
+    <button id="exportBtn" type="button" class="toolbar-more">⬇️ Exportar backup (.json)</button>
+    <button id="importBtn" type="button" class="toolbar-more">⬆️ Importar backup</button>
     <input type="file" id="importFile" accept="application/json" style="display:none;">
     <button id="authBtn" type="button" style="display:none;">🔑 Entrar</button>
+    <button id="moreBtn" type="button" aria-expanded="false">⋯ Mais</button>
     <div class="save-status">
       <span class="save-dot" id="saveDot"></span><span id="saveText">Conectando…</span>
     </div>
@@ -54,6 +55,7 @@
   <div id="errorWarning" class="banner warn" style="display:none;">
     ⚠️ Não foi possível conectar ao Supabase. Verifique a URL/chave configuradas, se o script SQL foi executado, e sua conexão de internet.
   </div>
+  <button id="legendToggle" type="button" aria-expanded="false">🎨 Filtrar categorias ▾</button>
   <div class="legend" id="legend"></div>
   </div><!-- /headerCollapsible -->
 </header>

@@ -2539,6 +2539,27 @@ document.getElementById('monthJump').onchange = function(){
   };
 })();
 
+(function(){
+  const more = document.getElementById('moreBtn');
+  const bar = document.querySelector('.toolbar');
+  if(more && bar){
+    more.onclick = () => {
+      const open = bar.classList.toggle('more-open');
+      more.setAttribute('aria-expanded', open);
+      more.textContent = open ? '✕ Fechar' : '⋯ Mais';
+    };
+  }
+  const lt = document.getElementById('legendToggle');
+  const lg = document.getElementById('legend');
+  if(lt && lg){
+    lt.onclick = () => {
+      const open = lg.classList.toggle('legend-open');
+      lt.setAttribute('aria-expanded', open);
+      lt.textContent = open ? '🎨 Filtrar categorias ▴' : '🎨 Filtrar categorias ▾';
+    };
+  }
+})();
+
 function updateHeaderSub(){
   const el = document.getElementById('headerSub');
   if(!el) return;
